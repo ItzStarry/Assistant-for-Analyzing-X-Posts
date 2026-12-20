@@ -1,0 +1,5 @@
+name: astrbot_plugin_x_parser
+display_name: X 帖子解析助手
+desc: 在允许的 QQ 群识别 X 主帖，按配置发送正文、统计、图片、GIF 动图、视频和会话人格点评。默认仅回显帖子 ID。
+version: v0.1.6
+author: LocalDev

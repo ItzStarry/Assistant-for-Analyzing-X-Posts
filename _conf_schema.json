@@ -1,0 +1,89 @@
+{
+  "public_embed": {
+    "type": "bool",
+    "default": false,
+    "description": "网页文档返回 403 时，核验 X 公开嵌入结果",
+    "hint": "只处理 X 允许公开嵌入的普通帖子，不发送登录态，不请求付费接口。复核图为本地生成，缺失统计不推算。"
+  },
+  "media_proxy_port": {
+    "type": "int",
+    "default": 0,
+    "description": "本机公开媒体 HTTP 代理端口",
+    "hint": "仅限 127.0.0.1。0 表示直连。该设置不适用于模型、QQ 或登录窗口。"
+  },
+  "groups": {
+    "type": "list",
+    "description": "允许的 QQ 群号",
+    "hint": "逐个填写群号。留空不会响应任何群。",
+    "default": []
+  },
+  "platform_id": {
+    "type": "string",
+    "description": "限定机器人平台实例 ID",
+    "hint": "多个 QQ 机器人同时运行时建议指定，留空允许所有 aiocqhttp 实例。",
+    "default": ""
+  },
+  "mode": {
+    "type": "string",
+    "description": "解析模式",
+    "hint": "diagnostic 只回显 ID。browser 使用已获许可的专用浏览器。api 读取 X_BEARER_TOKEN，可能产生费用。不会自动切换路线。",
+    "options": [
+      "diagnostic",
+      "browser",
+      "api"
+    ],
+    "default": "diagnostic"
+  },
+  "allow_repost": {
+    "type": "bool",
+    "description": "已确认可以读取和转发目标内容",
+    "hint": "仅在具备所需授权的测试群启用。关闭后只返回帖子编号，不采集、不转发链接、不调用模型。",
+    "default": false
+  },
+  "channel": {
+    "type": "string",
+    "description": "浏览器通道",
+    "hint": "chrome 使用本机 Chrome，chromium 使用当前 Playwright 对应的浏览器。手动登录工具应选择相同通道。",
+    "options": [
+      "chrome",
+      "chromium"
+    ],
+    "default": "chrome"
+  },
+  "blocked_keywords": {
+    "type": "list",
+    "description": "额外拦截词，每项一个词或短语",
+    "hint": "内置成人、政治敏感、血腥暴力规则始终生效。附加词同样用于正文、作者、图片说明和画面文字。",
+    "default": []
+  },
+  "send_images": {
+    "type": "bool",
+    "description": "将主帖图片和 GIF 动图作为图片逐张发回原群",
+    "hint": "按顺序处理主帖的全部图片和动图。关掉投递后仍需在本机临时下载并审核，未通过时整帖不发。",
+    "default": true
+  },
+  "send_video": {
+    "type": "bool",
+    "description": "将视频作为独立消息发回原群",
+    "hint": "关掉投递后仍会在本机临时下载视频并检查画面。",
+    "default": true
+  },
+  "mapped_video": {
+    "type": "bool",
+    "description": "启用 Waylay 大视频只读挂载",
+    "hint": "确认 /waylay-x 指向本插件 downloads 后再开启。未开启时最高 35 MiB，开启后最高 100 MiB。",
+    "default": false
+  },
+  "review": {
+    "type": "bool",
+    "description": "使用当前会话模型和人格生成简评",
+    "hint": "开启会将作者、正文发给当前模型。请先核对模型数据处理权限。",
+    "default": false
+  },
+  "vision": {
+    "type": "bool",
+    "description": "允许把首段可用视频的采样帧发送给视觉模型",
+    "hint": "需要启用点评和视频。最多 6 帧，不传浏览器截图或登录信息。",
+    "default": false
+  }
+}

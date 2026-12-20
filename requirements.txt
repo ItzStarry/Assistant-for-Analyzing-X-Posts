@@ -1,0 +1,7 @@
+aiohttp>=3.12,<4
+playwright>=1.50,<2
+yt-dlp>=2026.1.1
+Pillow>=11
+numpy>=1.26,<3
+onnxruntime>=1.20,<2
+rapidocr-onnxruntime==1.4.4
